@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 50 14% 95%;
+    --foreground: 0 0% 7%;
+    --card: 50 14% 95%;
+    --card-foreground: 0 0% 7%;
+    --popover: 50 14% 95%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 226 100% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 50 5% 82%;
+    --secondary-foreground: 0 0% 7%;
+    --muted: 50 5% 88%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 226 100% 59%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 50 5% 82%;
+    --input: 50 5% 82%;
+    --ring: 226 100% 59%;
+    --chart-1: 226 100% 59%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.25rem;
+    --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 50 14% 95%;
+    --sidebar-foreground: 0 0% 7%;
+    --sidebar-primary: 226 100% 59%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 50 5% 88%;
+    --sidebar-accent-foreground: 0 0% 7%;
+    --sidebar-border: 50 5% 82%;
+    --sidebar-ring: 226 100% 59%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #D1D1CB;
+}
+
+/* Connective line animation */
+@keyframes drawLine {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes drawLineY {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+.line-draw {
+  transform-origin: left;
+  animation: drawLine 1.2s ease-out forwards;
+}
+
+.line-draw-y {
+  transform-origin: top;
+  animation: drawLineY 1.2s ease-out forwards;
+}
+
+/* Ledger loader */
+@keyframes tickUp {
+  0% { content: "0.00"; }
+  100% { content: "100.00"; }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection */
+::selection {
+  background: #2E5BFF;
+  color: white;
+}
